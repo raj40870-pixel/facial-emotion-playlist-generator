@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodTunes — Facial Emotion Playlist Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/dist/face-api.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>MoodTunes</span>
+    </div>
+    <span id="modelStatus" class="status-pill">Loading emotion model...</span>
+  </header>
+
+  <main class="layout">
+    <!-- Left: Camera & Emotion Detection -->
+    <section class="card">
+      <div class="card-head">
+        <h2>1. Facial Emotion Detection</h2>
+        <button id="toggleCamBtn" class="btn primary" type="button">Start Camera</button>
+      </div>
+
+      <div id="consentBanner" class="consent-box">
+        <strong>Camera Privacy &amp; Consent Notice</strong>
+        <p>
+          MoodTunes uses your webcam locally in your browser to read facial expressions.
+          No photos or video frames are saved or sent to any server.
+        </p>
+        <label class="consent-check">
+          <input id="consentCheckbox" type="checkbox" />
+          <span>I agree to use my camera locally for emotion detection</span>
+        </label>
+      </div>
+
+      <div class="video-wrap">
+        <video id="webcam" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div id="camPlaceholder" class="placeholder">
+          Accept consent above and click <strong>Start Camera</strong>, or pick a mood manually below.
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <label class="upload-btn">
+          Upload Photo
+          <input id="photoInput" type="file" accept="image/*" hidden />
+        </label>
+        <button id="lockMoodBtn" class="btn secondary" type="button" disabled>Detect &amp; Play Now</button>
+      </div>
+
+      <div class="emotion-readout">
+        <div>
+          <span class="label">Detected Emotion</span>
+          <strong id="detectedEmotion">Waiting...</strong>
+        </div>
+        <div>
+          <span class="label">Confidence</span>
+          <strong id="detectedConf">0%</strong>
+        </div>
+      </div>
+
+      <div class="quick-moods">
+        <span class="label">Quick Mood Test (No Camera):</span>
+        <div class="mood-chips">
+          <button type="button" class="chip" data-mood="happy">Happy</button>
+          <button type="button" class="chip" data-mood="sad">Sad</button>
+          <button type="button" class="chip" data-mood="angry">Angry</button>
+          <button type="button" class="chip" data-mood="neutral">Neutral</button>
+          <button type="button" class="chip" data-mood="surprised">Surprised</button>
+          <button type="button" class="chip" data-mood="fearful">Fearful</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Spotify Playlist Mapping & Player -->
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Spotify Mood Playlist</h2>
+        <span id="moodBadge" class="mood-tag">Neutral</span>
+      </div>
+
+      <p id="playlistSummary" class="summary">
+        Relaxed lo-fi and acoustic picks matched to your current expression.
+      </p>
+
+      <div class="spotify-box">
+        <iframe
+          id="spotifyEmbed"
+          title="Spotify Mood Playlist"
+          src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6?utm_source=generator&theme=0"
+          width="100%"
+          height="352"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <details class="api-panel">
+        <summary>Spotify Web API Token (Optional Live Track Fetch)</summary>
+        <div class="api-form">
+          <input id="spotifyToken" type="password" placeholder="Paste Spotify OAuth Access Token (optional)" />
+          <button id="fetchTracksBtn" class="btn secondary" type="button">Fetch Tracks</button>
+        </div>
+        <ul id="apiTracks" class="track-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    MoodTunes · Built by Kamaljit · AI &amp; ML Minor Project
+  </footer>
+</body>
+</html>
